@@ -1412,6 +1412,8 @@ if (homeDetails) {
   const detailImage = planImageFor(details.name, details.community)
   const detailHeroImage = homeDetails.querySelector('.home-detail-hero img')
   if (detailHeroImage) {
+    detailHeroImage.removeAttribute('srcset')
+    detailHeroImage.removeAttribute('sizes')
     detailHeroImage.src = detailImage || homePlaceholderUrl
     detailHeroImage.alt = detailImage
       ? `${details.name} exterior rendering`
