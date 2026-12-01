@@ -247,12 +247,17 @@ export default {
     }
 
     const apiKey = process.env.RESEND_API_KEY
-    const toEmail = process.env.CONTACT_TO_EMAIL
+    // CONTACT_TO_EMAIL may hold one address or a comma-separated list (Resend allows up to 50).
+    const toEmails = (process.env.CONTACT_TO_EMAIL || '')
+      .split(',')
+      .map((address) => address.trim())
+      .filter(Boolean)
+    const hasRecipients = toEmails.length > 0
     const fromEmail = process.env.CONTACT_FROM_EMAIL || 'Schottenstein Homes Website <onboarding@resend.dev>'
 
-    if (!apiKey || !toEmail) {
+    if (!apiKey || !hasRecipients) {
       if (!apiKey) console.error('Missing environment variable: RESEND_API_KEY.')
-      if (!toEmail) console.error('Missing environment variable: CONTACT_TO_EMAIL.')
+      if (!hasRecipients) console.error('Missing environment variable: CONTACT_TO_EMAIL.')
       return json({ error: 'Email delivery is not configured yet.' }, 503)
     }
 
@@ -264,7 +269,7 @@ export default {
       },
       body: JSON.stringify({
         from: fromEmail,
-        to: [toEmail],
+        to: toEmails,
         reply_to: email,
         subject,
         text: emailText,
