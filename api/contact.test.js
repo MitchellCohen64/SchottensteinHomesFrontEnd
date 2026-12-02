@@ -25,7 +25,7 @@ test('rejects invalid input before checking delivery configuration', async () =>
     name: 'x'.repeat(101),
     email: 'person@example.com',
     message: 'Hello',
-    company: '',
+    hp_check: '',
   }))
 
   assert.equal(response.status, 400)
@@ -37,7 +37,7 @@ test('rejects a completed honeypot field', async () => {
     name: 'Test Person',
     email: 'person@example.com',
     message: 'Hello',
-    company: 'Bot Company',
+    hp_check: 'filled by a bot',
   }))
 
   assert.equal(response.status, 400)
@@ -54,7 +54,7 @@ test('returns the temporary-unavailable response after valid input when rate lim
       name: 'Test Person',
       email: 'person@example.com',
       message: 'Hello',
-      company: '',
+      hp_check: '',
     }))
 
     assert.equal(response.status, 503)
@@ -62,6 +62,27 @@ test('returns the temporary-unavailable response after valid input when rate lim
       error: 'Message delivery is temporarily unavailable. Please try again shortly.',
     })
     assert.match(errors.join('\n'), /UPSTASH_REDIS_REST_URL \(or KV_REST_API_URL\)/)
+  } finally {
+    console.error = originalConsoleError
+  }
+})
+
+test('does not treat an autofilled company value as spam', async () => {
+  const originalConsoleError = console.error
+  console.error = () => {}
+
+  try {
+    // Browsers autofill fields named "company"; older pages used that name for
+    // the honeypot, so it must be ignored rather than rejected.
+    const response = await contactHandler.fetch(requestFor({
+      name: 'Real Visitor',
+      email: 'person@example.com',
+      message: 'Hello',
+      company: 'Autofilled Company LLC',
+      hp_check: '',
+    }))
+
+    assert.notDeepEqual(await response.json(), { error: 'Spam protection check failed.' })
   } finally {
     console.error = originalConsoleError
   }
