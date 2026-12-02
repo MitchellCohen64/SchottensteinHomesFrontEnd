@@ -15,6 +15,7 @@ export default defineConfig({
         contact: resolve(__dirname, 'contact.html'),
         inventoryHomes: resolve(__dirname, 'inventory-homes.html'),
         homeDetails: resolve(__dirname, 'home-details.html'),
+        disclaimer: resolve(__dirname, 'disclaimer.html'),
         glacierPointe: resolve(__dirname, 'glacier-pointe.html'),
         hickoryCreek: resolve(__dirname, 'hickory-creek.html'),
         holtonRun: resolve(__dirname, 'holton-run.html'),

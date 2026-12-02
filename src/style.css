@@ -6564,6 +6564,11 @@ main .plan-card h3 {
   box-shadow: 0 20px 50px rgba(28, 25, 22, 0.09);
 }
 
+.model-home-inner.is-appointment-only {
+  display: block;
+  max-width: 760px;
+}
+
 .model-home-photo {
   min-height: 100%;
   background: #d8d2c8;
@@ -6704,6 +6709,23 @@ main .plan-card h3 {
 .model-home-secondary.is-copied {
   background: #8d2637;
   color: #fff;
+}
+
+.disclaimer-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 64px);
+  border: 1px solid #e2ddd2;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(28, 25, 22, 0.07);
+}
+
+.disclaimer-content p {
+  margin: 0;
+  color: #454748;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.8;
 }
 
 @media (max-width: 800px) {
