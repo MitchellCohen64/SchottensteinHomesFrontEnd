@@ -2,6 +2,18 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import contactHandler from './contact.js'
 
+const originalFetch = globalThis.fetch
+
+test.before(() => {
+  globalThis.fetch = async (input) => {
+    throw new Error(`Unexpected outbound request in contact tests: ${new URL(input).origin}`)
+  }
+})
+
+test.after(() => {
+  globalThis.fetch = originalFetch
+})
+
 const requestFor = (body) => new Request('https://example.com/api/contact', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
