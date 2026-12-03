@@ -152,7 +152,9 @@ export default {
       return json({ error: 'Invalid request.' }, 400)
     }
 
-    if (String(payload.company ?? '').trim()) {
+    // Hidden honeypot field. It is deliberately not called "company" (or anything
+    // else browsers autofill), so real visitors using autofill are not rejected.
+    if (String(payload.hp_check ?? '').trim()) {
       return json({ error: 'Spam protection check failed.' }, 400)
     }
 

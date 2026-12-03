@@ -1,5 +1,172 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/energy-efficiency",
+      "destination": "/energy-efficiency.html",
+      "permanent": true
+    },
+    {
+      "source": "/energy-efficiency/",
+      "destination": "/energy-efficiency.html",
+      "permanent": true
+    },
+    {
+      "source": "/communities",
+      "destination": "/communities.html",
+      "permanent": true
+    },
+    {
+      "source": "/communities/",
+      "destination": "/communities.html",
+      "permanent": true
+    },
+    {
+      "source": "/design-center",
+      "destination": "/design-center.html",
+      "permanent": true
+    },
+    {
+      "source": "/design-center/",
+      "destination": "/design-center.html",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-tours",
+      "destination": "/virtual-tours.html",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-tours/",
+      "destination": "/virtual-tours.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/home-listings-filter",
+      "destination": "/inventory-homes.html",
+      "permanent": true
+    },
+    {
+      "source": "/home-listings-filter/",
+      "destination": "/inventory-homes.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/glacier-pointe",
+      "destination": "/glacier-pointe.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/glacier-pointe/",
+      "destination": "/glacier-pointe.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/hickory-creek",
+      "destination": "/hickory-creek.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/hickory-creek/",
+      "destination": "/hickory-creek.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/jerome-village-aster",
+      "destination": "/jerome-village-aster.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/jerome-village-aster/",
+      "destination": "/jerome-village-aster.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/renner-park",
+      "destination": "/renner-park.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/renner-park/",
+      "destination": "/renner-park.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/the-reserve-at-new-california",
+      "destination": "/reserve-at-new-california.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/the-reserve-at-new-california/",
+      "destination": "/reserve-at-new-california.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/the-retreat-at-hickory-lakes",
+      "destination": "/retreat-at-hickory-lakes.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/the-retreat-at-hickory-lakes/",
+      "destination": "/retreat-at-hickory-lakes.html",
+      "permanent": true
+    },
+    {
+      "source": "/comunities/:path*",
+      "destination": "/communities.html",
+      "permanent": true
+    },
+    {
+      "source": "/home-designs/:path*",
+      "destination": "/inventory-homes.html",
+      "permanent": true
+    },
+    {
+      "source": "/current-inventory/:path*",
+      "destination": "/inventory-homes.html",
+      "permanent": true
+    },
+    {
+      "source": "/homeowner-login",
+      "destination": "https://www.homeinformationpackages.com/",
+      "permanent": true
+    },
+    {
+      "source": "/homeowner-login/",
+      "destination": "https://www.homeinformationpackages.com/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/disclaimer",
