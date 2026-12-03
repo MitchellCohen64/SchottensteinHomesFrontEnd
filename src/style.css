@@ -4179,11 +4179,10 @@ h1 {
 }
 
 .faq-item summary {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px 4px;
+  padding: 26px 40px 26px 4px;
   color: #17202b;
   font-family: "Jost", "Montserrat", sans-serif;
   font-size: 17px;
@@ -4197,10 +4196,12 @@ h1 {
 }
 
 .faq-item summary .faq-icon {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  right: 4px;
   width: 20px;
   height: 20px;
-  flex: 0 0 auto;
+  transform: translateY(-50%);
 }
 
 .faq-item summary .faq-icon::before,
