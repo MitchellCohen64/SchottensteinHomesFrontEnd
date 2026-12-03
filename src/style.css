@@ -6603,6 +6603,13 @@ main .plan-card h3 {
   line-height: 1.05;
 }
 
+.model-home-copy {
+  margin: -12px 0 32px;
+  color: #36332f;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
 .model-home-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
