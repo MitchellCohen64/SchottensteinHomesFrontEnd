@@ -2569,7 +2569,7 @@ h1 {
   line-height: 1;
 }
 
-.announcements-heading > p:last-child,
+.announcements-heading > p:last-child:not(.eyebrow),
 .virtual-tour-heading > p:last-child {
   max-width: 680px;
   margin: 18px 0 0;
@@ -2578,60 +2578,205 @@ h1 {
   line-height: 1.6;
 }
 
-.announcement-card {
+.announcement-rates {
   display: grid;
   width: min(100%, 1320px);
-  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   margin: 0 auto;
   overflow: hidden;
   border-radius: 14px;
   background: #f5f2ed;
 }
 
-.announcement-card img {
-  width: 100%;
-  height: 100%;
-  min-height: 410px;
-  object-fit: cover;
-}
-
-.announcement-card-copy {
+.announcement-rates-intro {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(34px, 5vw, 74px);
+  padding: clamp(36px, 5vw, 72px);
+  color: #fff;
+  background: #0b1f3f;
 }
 
-.announcement-card-copy time {
-  color: #8d2637;
+.announcement-rates-eyebrow {
+  margin: 0;
+  color: #e7b9c0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.announcement-rates-intro h3 {
+  margin: 18px 0;
+  color: #fff;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(34px, 3.6vw, 54px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.announcement-rates-intro h3 sup {
+  font-size: 0.5em;
+}
+
+.announcement-rates-intro > p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.announcement-rates-contact {
+  display: grid;
+  gap: 6px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.announcement-rates-contact span {
+  color: rgba(255, 255, 255, 0.6);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
-.announcement-card-copy h3 {
-  margin: 16px 0;
-  color: #252321;
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 500;
-}
-
-.announcement-card-copy p {
-  margin: 0;
-  color: #55524c;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.announcement-card-copy a {
+.announcement-rates-contact button {
   width: fit-content;
-  margin-top: 28px;
-  color: #8d2637;
-  font-size: 15px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: none;
+  cursor: copy;
+  font: inherit;
+  font-size: 17px;
   font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.announcement-rates-contact button:hover,
+.announcement-rates-contact button:focus-visible {
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 4px;
+}
+
+.announcement-rates-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 20px;
+  padding: clamp(28px, 4vw, 56px);
+}
+
+.announcement-rates-card {
+  padding: 28px;
+  border: 1px solid #e2ddd5;
+  border-radius: 12px;
+  background: #fffefa;
+}
+
+.announcement-rates-card.is-featured {
+  border-color: #8d2637;
+  box-shadow: 0 16px 40px rgba(141, 38, 55, 0.12);
+}
+
+.announcement-rates-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.announcement-rates-card h4 {
+  margin: 0;
+  color: #0b1f3f;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.announcement-rates-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #8d2637;
+  background: #f6e7e9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.announcement-rates-program {
+  margin: 18px 0 8px;
+  color: #716c65;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.announcement-rates-card dl {
+  display: grid;
+  margin: 0;
+}
+
+.announcement-rates-card dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ece7df;
+}
+
+.announcement-rates-card dl div:last-child {
+  border-bottom: 0;
+}
+
+.announcement-rates-card dt {
+  color: #55524c;
+  font-size: 15px;
+}
+
+.announcement-rates-card dd {
+  margin: 0;
+  color: #0b1f3f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.announcement-rates-card dl div:first-child dd {
+  color: #8d2637;
+}
+
+.announcement-rates-fine {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  color: #716c65;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.announcement-rates-fine a {
+  color: #8d2637;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .announcement-rates {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .announcement-rates-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 .virtual-tour-section {
@@ -2663,15 +2808,6 @@ h1 {
 }
 
 @media (max-width: 760px) {
-  .announcement-card {
-    grid-template-columns: 1fr;
-  }
-
-  .announcement-card img {
-    min-height: 0;
-    height: 280px;
-  }
-
   .virtual-tour-frame iframe {
     height: 520px;
   }

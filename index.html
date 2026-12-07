@@ -240,20 +240,48 @@
       </div>
     </section>
 
-    <!-- Temporarily hidden. Remove the hidden attribute to restore announcements. -->
-    <section class="announcements" aria-labelledby="announcements-heading" hidden>
+    <section class="announcements" aria-labelledby="announcements-heading">
       <div class="announcements-heading">
         <p class="eyebrow">Latest News</p>
         <h2 id="announcements-heading">Announcements</h2>
-        <p>Stay up to date on community news, events, open houses and grand openings.</p>
       </div>
-      <article class="announcement-card">
-        <img loading="lazy" decoding="async" height="584" width="900" src="/media/communities/hickory-creek.webp" alt="A Schottenstein home in the Hickory Creek community" />
-        <div class="announcement-card-copy">
-          <time datetime="2026-10-10">October 10, 2026</time>
-          <h3>Fall Open House Weekend</h3>
-          <p>Tour beautifully designed homes, explore available floor plans and meet our sales team during a special weekend open house. Event details are coming soon.</p>
-          <a href="/contact.html">Contact Us for Details <span aria-hidden="true">&rarr;</span></a>
+      <article class="announcement-rates" aria-labelledby="rates-title">
+        <div class="announcement-rates-intro">
+          <p class="announcement-rates-eyebrow">Limited-Time Offer</p>
+          <h3 id="rates-title">Special Financing Offers<sup>*</sup></h3>
+          <p>Two FHA 2/1 buydown programs that lower your rate during the first years of homeownership.</p>
+          <div class="announcement-rates-contact">
+            <span>For more information, contact David Parsley</span>
+            <button type="button" data-copy-value="614-771-1234" data-copy-confirmation="Phone copied to clipboard">614-771-1234</button>
+            <button type="button" data-copy-value="dp@schottensteinhomes.com" data-copy-confirmation="Email copied to clipboard">dp@schottensteinhomes.com</button>
+          </div>
+        </div>
+        <div class="announcement-rates-cards">
+          <section class="announcement-rates-card" aria-labelledby="rates-option-one">
+            <div class="announcement-rates-card-head">
+              <h4 id="rates-option-one">Option 1</h4>
+              <span class="announcement-rates-badge">$999 total cash out of pocket</span>
+            </div>
+            <p class="announcement-rates-program">FHA 2/1 Buydown</p>
+            <dl>
+              <div><dt>Year 1</dt><dd>5.625%</dd></div>
+              <div><dt>Year 2</dt><dd>6.625%</dd></div>
+              <div><dt>Years 3&ndash;30</dt><dd>7.625%</dd></div>
+            </dl>
+          </section>
+          <section class="announcement-rates-card is-featured" aria-labelledby="rates-option-two">
+            <div class="announcement-rates-card-head">
+              <h4 id="rates-option-two">Option 2</h4>
+              <span class="announcement-rates-badge">Lowest rate</span>
+            </div>
+            <p class="announcement-rates-program">FHA 2/1 Buydown</p>
+            <dl>
+              <div><dt>Year 1</dt><dd>3.75%</dd></div>
+              <div><dt>Year 2</dt><dd>4.75%</dd></div>
+              <div><dt>Years 3&ndash;30</dt><dd>5.75%</dd></div>
+            </dl>
+          </section>
+          <p class="announcement-rates-fine">*See <a href="/disclaimer.html">financing terms</a> for all terms and conditions. Product, pricing, terms and conditions subject to change without notice.</p>
         </div>
       </article>
     </section>
