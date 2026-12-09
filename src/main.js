@@ -1009,7 +1009,7 @@ const floorPlansByCommunity = {
     'The Vinton II': floorPlanBlobUrl('Floor_Plans/Aster_in_Jerome_Village/AST VINTON II Floor Plan Brochure 12.10.2024.pdf'),
   },
   'Glacier Pointe': {
-    'The Addison': floorPlanBlobUrl('Floor_Plans/Glacier_Pointe/GPT 4 Addison Floor Plan Brochure 11.2025.pdf'),
+    'The Addison': floorPlanBlobUrl('Floor_Plans/Glacier_Pointe/GPT Addison All Elevations Simplified Version 12.2026.pdf'),
     'The Chester': floorPlanBlobUrl('Floor_Plans/Glacier_Pointe/GPT 4 Chester  Floor Plan Brochure 1.22.2026.pdf'),
     'The Columbia': floorPlanBlobUrl('Floor_Plans/Glacier_Pointe/GPT 4 Columbia  Floor Plan Brochure 1.15.2026.pdf'),
     'The Hanover': floorPlanBlobUrl('Floor_Plans/Glacier_Pointe/GPT 4 Hanover Floor Plan Brochure 1.22.26.pdf'),
