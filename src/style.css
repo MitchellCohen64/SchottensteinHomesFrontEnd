@@ -7078,3 +7078,40 @@ main :is(h1, h2, h3, h4, h5, h6, p, small, strong, summary, dt, dd, label, a, bu
     height: 44px;
   }
 }
+/* LocalIQ live-chat entrances. The provider injects these frames after load. */
+body #apexchat_prechat_invitation_frame {
+  will-change: transform, opacity;
+}
+
+body #apexchat_tab_invitation_frame {
+  right: auto !important;
+  left: 0 !important;
+}
+
+body.localiq-launcher-pending #apexchat_prechat_invitation_frame {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0, 28px, 0) scale(0.96) !important;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease,
+    visibility 0s linear 420ms !important;
+}
+
+body.localiq-launcher-visible #apexchat_prechat_invitation_frame {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease,
+    visibility 0s linear 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #apexchat_prechat_invitation_frame {
+    transition-duration: 0.01ms !important;
+  }
+}

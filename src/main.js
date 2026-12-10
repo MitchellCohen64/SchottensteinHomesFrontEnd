@@ -7,10 +7,75 @@ import { communityPlanData, inventoryPlans } from './data/basePricing.js'
 const header = document.querySelector('.site-header')
 const headerLogo = header?.querySelector('.brand img')
 const isHomePage = document.body.classList.contains('home-page')
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// LocalIQ injects these two frames asynchronously. Set the initial state on the
+// body first so neither control flashes before its intended entrance.
+const localIqLauncherId = 'apexchat_prechat_invitation_frame'
+const localIqRevealScrollDistance = 96
+const localIqLauncherSessionKey = 'schottenstein-localiq-launcher-visible'
+
+const wasLocalIqLauncherRevealed = (() => {
+  try {
+    return window.sessionStorage.getItem(localIqLauncherSessionKey) === 'true'
+  } catch {
+    return false
+  }
+})()
+
+const rememberLocalIqLauncher = () => {
+  try {
+    window.sessionStorage.setItem(localIqLauncherSessionKey, 'true')
+  } catch {
+    // The launcher still works when storage is unavailable; it just cannot
+    // preserve its state across full page loads.
+  }
+}
+
+let localIqLauncherRevealed = wasLocalIqLauncherRevealed || !isHomePage
+
+const showLocalIqLauncher = () => {
+  if (localIqLauncherRevealed) return
+
+  localIqLauncherRevealed = true
+  rememberLocalIqLauncher()
+  document.body.classList.remove('localiq-launcher-pending')
+  document.body.classList.add('localiq-launcher-visible')
+}
+
+const revealLocalIqLauncherOnScroll = () => {
+  if (window.scrollY < localIqRevealScrollDistance) return
+  showLocalIqLauncher()
+  window.removeEventListener('scroll', revealLocalIqLauncherOnScroll)
+}
+
+if (localIqLauncherRevealed) {
+  document.body.classList.add('localiq-launcher-visible')
+  if (!wasLocalIqLauncherRevealed) rememberLocalIqLauncher()
+} else {
+  document.body.classList.add('localiq-launcher-pending')
+  window.addEventListener('scroll', revealLocalIqLauncherOnScroll, { passive: true })
+  revealLocalIqLauncherOnScroll()
+}
+
+// Leaving the initial homepage for another page reveals the launcher for the
+// destination and every subsequent page in this browser session.
+document.addEventListener('click', (event) => {
+  if (localIqLauncherRevealed || event.defaultPrevented || event.button !== 0) return
+  if (!(event.target instanceof Element)) return
+
+  const link = event.target.closest('a[href]')
+  if (!link || link.target === '_blank' || link.hasAttribute('download')) return
+
+  const destination = new URL(link.href, window.location.href)
+  if (destination.origin !== window.location.origin) return
+  if (destination.pathname === window.location.pathname && destination.search === window.location.search) return
+
+  rememberLocalIqLauncher()
+})
 
 if (isHomePage) {
   const revealSections = document.querySelectorAll('body.home-page > section')
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   // Tall stacked sections (esp. .home-intro) need less of themselves on screen
   // before revealing on narrow viewports, or content reads as blank while scrolling.
   const isNarrowViewport = window.matchMedia('(max-width: 700px)').matches
