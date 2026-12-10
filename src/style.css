@@ -159,6 +159,10 @@
     flex-direction: column;
   }
 
+  .not-found-actions .button {
+    width: auto;
+  }
+
   .not-found-footer {
     flex-direction: column;
     text-align: center;
