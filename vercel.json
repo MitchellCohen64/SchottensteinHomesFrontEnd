@@ -183,7 +183,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://i.ytimg.com; frame-src https://unbranded.youriguide.com; connect-src 'self'; media-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.rlets.com https://*.rlets.com https://*.reachlocal.com https://*.localiq.com https://reachlocallivechat.com https://*.reachlocallivechat.com https://*.apexchat.net https://ajax.googleapis.com https://connect.facebook.net https://tag.simpli.fi https://pubads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://*.rlets.com https://*.reachlocal.com https://*.localiq.com https://reachlocallivechat.com https://*.reachlocallivechat.com https://*.apexchat.net; font-src 'self'; img-src 'self' data: blob: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://i.ytimg.com https://*.rlets.com https://*.reachlocal.com https://*.localiq.com https://reachlocallivechat.com https://*.reachlocallivechat.com https://*.apexchat.net https://connect.facebook.net https://www.facebook.com https://tag.simpli.fi https://pubads.g.doubleclick.net; frame-src 'self' about: https://unbranded.youriguide.com https://*.rlets.com https://*.reachlocal.com https://*.localiq.com https://reachlocallivechat.com https://*.reachlocallivechat.com https://*.apexchat.net; connect-src 'self' https://*.rlets.com https://*.reachlocal.com https://*.reachlocalservices.com https://*.localiq.com https://reachlocallivechat.com https://*.reachlocallivechat.com https://*.apexchat.net wss://*.apexchat.net https://www.facebook.com https://connect.facebook.net https://tag.simpli.fi https://pubads.g.doubleclick.net; media-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
@@ -200,14 +200,6 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "accelerometer=(), autoplay=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), fullscreen=(self \"https://unbranded.youriguide.com\")"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
         },
         {
           "key": "X-DNS-Prefetch-Control",
