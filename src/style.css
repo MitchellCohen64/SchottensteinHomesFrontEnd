@@ -6665,6 +6665,7 @@ main .plan-card h3 {
 .plan-card-actions button:hover,
 .plan-card-actions button:focus-visible {
   background: #8d2637;
+  color: white;
   outline: none;
   transform: translateY(-2px);
 }

@@ -23,6 +23,7 @@ export const communityPlanData = {
     { name: 'Columbia', price: 449900, sqft: '1,815' },
     { name: 'Hanover', price: 504900, sqft: '1,770–2,389' },
     { name: 'Knox', price: 534900, sqft: '2,111' },
+    { name: 'Marion', price: 429900, sqft: '1,501' },
     { name: 'Reed', price: 548900, sqft: '2,271–2,428' },
     { name: 'York', price: 517900, sqft: '1,863–2,389' },
   ],
